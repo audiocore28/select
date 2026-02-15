@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game List</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script> 
+</head>
+<body>
+  
+  <header class="main-header">
+    <div class="logo">
+      <h1>Game List</h1>
+    </div>
+    <button id="dark-mode-toggle"><i class="fas fa-moon"></i> Dark Mode</button>
+  </header>
+  
+  <main class="container">
+    
+    <section class="status-controls-section">
+      
+      <div class="hd-progress-bar-card">
+        <div class="progress-bar-wrapper-new">
+          <div id="main-progress-bar" class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <span id="hd-used-space-combined">0.0/450 GB</span> 
+      </div>
+      
+      <div class="bottom-controls-row">
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search games by title or genre..."> 
+        </div>
+        <div class="sorting-selector">
+          <div class="select-wrapper">
+            <select id="sort-by">
+              <option value="name-asc" selected>Name A-Z</option>
+              <option value="name-desc">Name Z-A</option>
+              <option value="size-low">Size Low-High</option>
+              <option value="size-high">Size High-Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+    </section>
+    
+    <section class="games-grid-section">
+      <h2 style="color: var(--text-color);">Choose Your Games</h2>
+      <div id="games-grid" class="games-grid">
+      </div>
+    </section>
+    
+  </main>
+  
+  <button id="hd-toggle-btn" class="hd-toggle">
+    <i class="fas fa-gamepad"></i> <span id="toggle-text">Show</span> 
+    <span id="game-count-display">0</span> 
+  </button>
+  
+  <aside id="floating-hd-box" class="floating-hd-box hidden">
+    
+    <div class="hd-progress-bar-card-mini">
+      <div class="mini-progress-bar-wrapper">
+        <div id="mini-progress-bar" class="progress-bar" style="width: 0%;"></div>
+      </div>
+      <span id="mini-hd-used-space-combined">0.0/450 GB</span>
+    </div>
+    
+    <ul id="selected-games-list" class="selected-games-list">
+      <li class="empty-message" style="color: var(--text-color); opacity: 0.7;">No games selected yet.</li>
+    </ul>
+    
+    <div class="free-space-info">
+      Remaining Free: <span id="free-space-display" style="transition: color 0.5s ease;">450 GB</span> 
+    </div>
+    
+    <div class="hd-actions">
+      <button id="download-screenshot-btn" class="btn btn-green-screenshot">
+        <i class="fas fa-camera"></i> Download Screenshot
+      </button>
+      <button id="clear-all-btn" class="btn btn-remove">Clear All</button>
+    </div>
+  </aside>
+
+  <footer style="margin-top: 50px; padding: 20px; background-color: #f0f0f0; text-align: center; color: #666; font-size: 0.9em; border-top: 1px solid #ddd;">
+    Game List
+  </footer>
+
+  <script src="scripts.js"></script> 
+
+</body>
+</html>

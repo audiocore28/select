@@ -1,0 +1,653 @@
+/* =================================================================
+1. CSS VARIABLES & BASE STYLES
+================================================================= */
+:root {
+	--primary-color: #4a6fa5; /* Blue */
+	--secondary-color: #28a745; /* Green */
+	--danger-color: #dc3545; /* Red */
+	--background-light: #f5f8fa;
+	--text-color: #212529;
+	--surface-color: white;
+	--border-radius-lg: 15px;
+	--border-radius-sm: 8px;
+	--shadow-color: rgba(0,0,0,0.08);
+	--card-shadow: 0 10px 30px var(--shadow-color);
+	--background-main: var(--background-light);
+	--neutral-separator-color: #636669; 
+}
+
+/* Dark Mode Overrides */
+.dark-mode {
+	--background-main: #18191a;
+	--surface-color: #242526;
+	--text-color: #f0f2f5;
+	--card-shadow: 0 10px 30px rgba(0,0,0,0.4);
+	--primary-color: #4a6fa5; 
+	--secondary-color: #2ed14d;
+	--shadow-color: rgba(255, 255, 255, 0.08);
+	--neutral-separator-color: #aeb0b4;
+}
+
+body {
+	font-family: 'Roboto', sans-serif;
+	background-color: var(--background-main);
+	color: var(--text-color);
+	margin: 0;
+	padding: 0;
+	line-height: 1.6;
+	transition: background-color 0.3s, color 0.3s;
+	font-weight: 400; 
+}
+
+.container {
+	max-width: 1200px;
+	margin: 30px auto; 
+	padding: 0 25px;
+}
+
+/* =================================================================
+2. HEADER & TOGGLE
+================================================================= */
+.main-header {
+	background-color: var(--surface-color);
+	box-shadow: 0 4px 10px var(--shadow-color);
+	padding: 15px 40px;
+	display: flex; 
+	justify-content: space-between; 
+	align-items: center; 
+}
+.logo h1 {
+	font-family: 'Orbitron', sans-serif; /* Futuristic Font */
+	margin: 0;
+	font-size: 1.9em; 
+	font-weight: 900; 
+	/* Neon Gradient Text Effect */
+	background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	text-shadow: 0 0 5px rgba(0, 255, 255, 0.5); /* Subtle Neon Glow */
+}
+
+#dark-mode-toggle {
+	background: var(--surface-color);
+	border: 2px solid var(--primary-color);
+	color: var(--primary-color); 
+	padding: 10px 18px;
+	border-radius: 50px; 
+	cursor: pointer;
+	font-weight: 500;
+	transition: all 0.3s;
+}
+#dark-mode-toggle:hover {
+	background-color: var(--primary-color);
+	color: white; 
+	box-shadow: 0 2px 8px rgba(74, 111, 165, 0.5); 
+}
+.dark-mode #dark-mode-toggle { 
+	border-color: var(--primary-color);
+	color: var(--primary-color);
+	background-color: var(--surface-color);
+}
+.dark-mode #dark-mode-toggle:hover {
+	background-color: var(--primary-color);
+	color: var(--surface-color);
+}
+
+/* Fixed Toggle Button (Cart Button) */
+.hd-toggle {
+	position: fixed;
+	bottom: 30px; 
+	right: 30px; 
+	z-index: 1001; 
+	background: var(--primary-color); 
+	color: white; 
+	border: none;
+	padding: 15px 25px; 
+	border-radius: 50px; 
+	cursor: pointer;
+	font-size: 1.1em;
+	font-weight: 500; 
+	box-shadow: 0 8px 15px rgba(74, 111, 165, 0.4); 
+	transition: all 0.3s;
+}
+.hd-toggle:hover {
+	background: #3b5a88; 
+	transform: translateY(-4px); 
+	box-shadow: 0 12px 20px rgba(74, 111, 165, 0.6); 
+}
+.hd-toggle i {
+	margin-right: 8px;
+}
+#game-count-display {
+	background-color: var(--secondary-color);
+	color: white; 
+	padding: 4px 10px; 
+	border-radius: 15px; 
+	margin-left: 10px;
+	font-weight: 700;
+	display: inline-block; 
+	transition: transform 0.1s;
+}
+/* Game Count Pop Effect */
+#game-count-display.pop {
+	animation: popEffect 0.2s ease-out;
+}
+@keyframes popEffect {
+	0% { transform: scale(1); }
+	50% { transform: scale(1.3); }
+	100% { transform: scale(1); }
+}
+
+/* =================================================================
+3. PROGRESS BAR & CONTROLS (SEARCH, SORT)
+================================================================= */
+.status-controls-section {
+	margin-bottom: 30px; 
+}
+
+/* Progress Bar Card (Main Top Bar) */
+.hd-progress-bar-card {
+	display: flex;
+	align-items: center;
+	background-color: var(--surface-color); 
+	padding: 20px 30px; 
+	border-radius: var(--border-radius-lg); 
+	box-shadow: var(--card-shadow); 
+	margin-bottom: 25px; 
+	justify-content: flex-start; 
+	gap: 15px; 
+}
+
+#hd-used-space-combined {
+	white-space: nowrap; 
+	font-weight: 400; 
+	font-size: 1.1em;
+	flex-shrink: 0; 
+	min-width: 90px; 
+	text-align: right;
+}
+
+.progress-bar-wrapper-new {
+	background-color: var(--background-light); 
+	height: 30px; 
+	border-radius: 15px; 
+	overflow: hidden;
+	flex-grow: 1; 
+	border: 2px solid var(--neutral-separator-color); 
+}
+
+.dark-mode .progress-bar-wrapper-new {
+	background-color: #333;
+	border: 2px solid var(--neutral-separator-color); 
+}
+.progress-bar {
+	height: 100%;
+	transition: width 0.5s ease, background-color 0.5s ease;
+	box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); 
+}
+
+/* Search and Sort Controls Row */
+.bottom-controls-row {
+	display: flex;
+	flex-wrap: wrap; 
+	justify-content: flex-start;
+	gap: 60px; 
+	align-items: center; 
+}
+.search-bar {
+	flex-grow: 1; 
+}
+.sorting-selector {
+	width: 250px; 
+}
+
+/* Input/Select Common Styles */
+.search-bar input, .sorting-selector select {
+	box-sizing: border-box; 
+	-webkit-appearance: none; 
+	-moz-appearance: none;
+	appearance: none;
+	
+	width: 100%; 
+	padding: 12px 15px; 
+	border: 1px solid #ddd;
+	border-radius: var(--border-radius-sm); 
+	font-size: 1em;
+	box-shadow: inset 0 1px 3px var(--shadow-color); 
+	background-color: var(--surface-color); 
+	color: var(--text-color);
+	transition: border-color 0.3s;
+}
+.search-bar input:focus, .sorting-selector select:focus {
+	border-color: var(--primary-color);
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.25); 
+}
+.dark-mode .search-bar input, .dark-mode .sorting-selector select {
+	border-color: #444;
+}
+
+/* Custom Dropdown Icon Wrapper */
+.select-wrapper {
+	position: relative; 
+}
+.select-wrapper::after {
+	content: '\f0dc'; 
+	font-family: 'Font Awesome 6 Free'; 
+	font-weight: 900; 
+	position: absolute;
+	top: 50%;
+	right: 15px;
+	transform: translateY(-50%);
+	color: var(--primary-color);
+	pointer-events: none; 
+	font-size: 1em;
+}
+
+/* =================================================================
+4. GAMES GRID
+================================================================= */
+.games-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+	gap: 25px; 
+}
+.game-card {
+	background-color: var(--surface-color); 
+	border-radius: var(--border-radius-lg); 
+	box-shadow: var(--card-shadow);
+	overflow: hidden;
+	transition: transform 0.3s, box-shadow 0.3s;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+}
+.game-card:hover {
+	transform: translateY(-8px); 
+	box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+.game-card h4 {
+	margin: 0 0 8px 0;
+	color: var(--primary-color);
+	font-size: 1.2em;
+	font-weight: 500;
+	min-height: 40px; 
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.game-card p {
+	margin: 0 0 8px 0; /* Binago: Ginawang 8px para mag-fit ang dalawang <p> (Genre at Size) */
+	font-size: 0.95em;
+	color: var(--text-color);
+	opacity: 0.7;
+}
+.card-content {
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1; 
+	justify-content: space-between; 
+	min-height: 150px; 
+}
+
+/* Buttons - Base Styles */
+.btn {
+	padding: 10px 18px; 
+	border: none;
+	border-radius: var(--border-radius-sm); 
+	cursor: pointer;
+	font-weight: 500;
+	transition: all 0.3s;
+}
+/* Primary (Blue) - Used for Add/Toggle */
+.btn-primary {
+	background-color: var(--primary-color);
+	color: white;
+	box-shadow: 0 4px 8px rgba(74, 111, 165, 0.3); 
+}
+.btn-primary:hover { 
+	background-color: #3b5a88; 
+	transform: translateY(-1px);
+}
+
+/* NEW: Green Button for Screenshot */
+.btn-green-screenshot {
+	background-color: var(--secondary-color); /* Green: #28a745 */
+	color: white;
+	box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3); /* Shadow based on green */
+}
+.btn-green-screenshot:hover { 
+	background-color: #1e7e34; /* Darker green on hover */
+	transform: translateY(-1px);
+}
+
+/* Remove (Red) */
+.btn-remove {
+	background-color: var(--danger-color);
+	color: white;
+	box-shadow: 0 4px 8px rgba(220,53,69,0.3);
+}
+.btn-remove:hover { 
+	background-color: #a71d2a;
+	transform: translateY(-1px);
+}
+
+
+/* =================================================================
+5. FLOATING HARD DRIVE BOX (CART)
+================================================================= */
+.floating-hd-box {
+	position: fixed;
+	bottom: 100px; 
+	left: 50%; 
+	transform: translateX(-50%) scale(0.8); 
+	width: 90%; 
+	max-width: 450px; 
+	background-color: var(--surface-color); 
+	border-radius: var(--border-radius-lg);
+	box-shadow: 0 8px 25px rgba(0,0,0,0.4); 
+	padding: 25px;
+	z-index: 1000;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	opacity: 0; 
+	pointer-events: none; 
+}
+.floating-hd-box.hidden {
+	transform: translateX(-50%) scale(0.8); 
+	opacity: 0;
+	pointer-events: none;
+}
+.floating-hd-box:not(.hidden) {
+	transform: translateX(-50%) scale(1); 
+	opacity: 1;
+	pointer-events: auto; 
+}
+
+/* Mini Progress Bar */
+.hd-progress-bar-card-mini {
+	display: flex;
+	align-items: center;
+	background-color: var(--background-main); 
+	padding: 15px; 
+	border-radius: var(--border-radius-sm);
+	margin-bottom: 20px; 
+	border: 1px solid #e0e0e0;
+}
+.dark-mode .hd-progress-bar-card-mini {
+	border-color: #3e3f40;
+	background-color: #333;
+}
+
+#mini-hd-used-space-combined {
+	white-space: nowrap; 
+	font-weight: 400; 
+	font-size: 1em;
+	flex-shrink: 0;
+	min-width: 80px;
+	text-align: right;
+	margin-left: 10px;
+}
+
+.mini-progress-bar-wrapper {
+	background-color: var(--surface-color);
+	height: 25px; 
+	border-radius: 12px; 
+	overflow: hidden;
+	flex-grow: 1; 
+	border: 2px solid var(--neutral-separator-color); 
+}
+
+/* List Container */
+.selected-games-list {
+	list-style: none;
+	padding: 0;
+	max-height: 50vh; 
+	overflow-y: auto;
+	margin-bottom: 15px;
+	border-top: 1px solid #eee;
+	padding-top: 10px;
+}
+.dark-mode .selected-games-list {
+	border-top-color: #3e3f40;
+}
+
+/* List Item */
+.selected-games-list li {
+	padding: 10px 0;
+	display: flex; 
+	justify-content: space-between;
+	align-items: center;
+	border-bottom: 1px solid #f0f0f0; 
+	font-size: 0.95em; 
+}
+.dark-mode .selected-games-list li {
+	border-bottom-color: #3e3f40;
+}
+
+.selected-game-info {
+	display: flex;
+	align-items: center;
+	flex-grow: 1; 
+	min-width: 0; 
+	margin-right: 10px; 
+}
+
+.game-title-display {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis; 
+	flex-shrink: 1; 
+	max-width: calc(100% - 80px); 
+	color: var(--text-color);
+}
+
+.game-size-display {
+	white-space: nowrap; 
+	font-weight: 500;
+	color: var(--primary-color); 
+	margin-left: auto; 
+	flex-shrink: 0; 
+	text-align: right;
+	width: 80px; 
+}
+
+/* Remove Button in Cart */
+.selected-games-list .btn-remove {
+	flex-shrink: 0;
+	margin-left: 8px; 
+}
+
+
+.free-space-info { 
+	text-align: right;
+	margin-top: 15px;
+	font-size: 1.1em; 
+	font-weight: 500; 
+	padding-top: 10px; 
+	border-top: 1px solid #eee;
+}
+.free-space-info span {
+	font-weight: 700; 
+	transition: color 0.5s ease; 
+}
+
+/* Fly-to-Cart Animation */
+.flying-game-icon {
+	position: fixed;
+	width: 35px; 
+	height: 35px;
+	background-color: var(--secondary-color); 
+	color: white; 
+	border-radius: 50%;
+	text-align: center;
+	line-height: 35px;
+	font-size: 18px;
+	z-index: 9999; 
+	pointer-events: none; 
+	transition: transform 0.6s ease-in, opacity 0.6s ease-in; 
+	opacity: 1;
+}
+
+/* Remove Item Animation */
+@keyframes slideOut {
+	to {
+		opacity: 0;
+		transform: translateX(-100%);
+		max-height: 0;
+		padding: 0;
+		margin: 0;
+		border-bottom: none;
+	}
+}
+.selected-games-list li.removing {
+	animation: slideOut 0.4s ease-out forwards;
+	overflow: hidden; 
+	max-height: 50px; 
+}
+
+/* =================================================================
+6. FLOATING BOX ACTIONS (New Styles for Equal Button Size)
+================================================================= */
+
+/* Update hd-actions CSS for better dual button layout */
+.hd-actions {
+	display: flex; 
+	justify-content: center; 
+	gap: 10px; 
+	margin-top: 20px;
+}
+
+/* NEW: Make both buttons take equal width */
+.hd-actions .btn {
+	flex-grow: 1; 
+	text-align: center;
+}
+
+/* =================================================================
+7. SCREENSHOT CONTAINER STYLES (For HTML2Canvas)
+================================================================= */
+.screenshot-container {
+	/* Basic structure */
+	padding: 25px; 
+	background-color: var(--surface-color); 
+	color: var(--text-color);
+	border-radius: var(--border-radius-lg); 
+	box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+	font-family: 'Roboto', sans-serif;
+	width: 400px; 
+	box-sizing: border-box;
+	/* Ensure it is hidden from view while generating, but in the DOM */
+	position: absolute;
+	top: -9999px;
+	left: -9999px;
+	z-index: -1; 
+}
+
+/* NEW: Styles for the timestamp (small, grey, below h3) */
+.screenshot-container .timestamp-header {
+	font-size: 0.85em; /* Konting liit */
+	color: #6c757d; /* Grey color (nababasa) */
+	margin-top: -5px; 
+	margin-bottom: 5px; /* Space bago mag-start ang separator */
+	font-weight: 400; 
+	display: block; 
+}
+
+.dark-mode .screenshot-container .timestamp-header {
+	color: #aeb0b4; /* Light grey for dark mode */
+}
+
+.screenshot-container h3 {
+	color: var(--primary-color);
+	border-bottom: none; /* Removed the line here */
+	padding-bottom: 0;
+	margin-top: 0;
+	margin-bottom: 5px; /* Space above timestamp */
+	font-size: 1.4em;
+	font-weight: 700;
+}
+
+/* NEW: Separator line below the timestamp and above the list */
+.screenshot-container .header-separator {
+	border-bottom: 2px solid var(--primary-color);
+	padding-bottom: 0; 
+	margin-bottom: 10px; /* Space before the list starts */
+}
+
+
+.screenshot-container ul {
+	list-style: none;
+	padding: 0;
+	margin-bottom: 10px;
+}
+
+.screenshot-container li {
+	padding: 8px 0;
+	border-bottom: 1px solid #ddd;
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.9em;
+}
+.dark-mode .screenshot-container li {
+	border-bottom-color: #444;
+}
+
+.screenshot-container .total-size-footer {
+	font-size: 1.1em;
+	font-weight: 500;
+	text-align: right;
+	padding-top: 10px;
+	border-top: 1px solid var(--neutral-separator-color);
+	margin-top: 15px;
+	display: flex;
+	justify-content: space-between;
+}
+.screenshot-container .total-size-footer .size-value {
+	font-weight: 700;
+	color: var(--primary-color); 
+}
+
+.dark-mode .screenshot-container {
+	background-color: var(--surface-color); 
+	color: var(--text-color);
+	box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+}
+
+/* =================================================================
+8. MEDIA QUERIES (RESPONSIVENESS)
+================================================================= */
+@media (max-width: 1100px) {
+	.games-grid {
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	}
+}
+@media (max-width: 700px) {
+	.games-grid {
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+	}
+	.bottom-controls-row {
+		gap: 15px; 
+	}
+	.search-bar, .sorting-selector {
+		width: 100%;
+		max-width: 100%; 
+	}
+	.main-header {
+		padding: 15px 20px;
+	}
+	.hd-progress-bar-card {
+		padding: 15px 20px;
+	}
+	.hd-toggle {
+		bottom: 20px; 
+		right: 20px; 
+		padding: 12px 20px;
+	}
+	.floating-hd-box {
+		bottom: 80px; 
+	}
+	.hd-progress-bar-card-mini {
+		padding: 10px 15px;
+	}
+}
